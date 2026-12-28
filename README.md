@@ -1,4 +1,3 @@
-```markdown
 # Smart and Portable 3-Lead ECG Machine
 
 An edge-to-dashboard 3-lead ECG acquisition, preprocessing, arrhythmia classification, and real-time visualization prototype. An Arduino Duemilanove/Diecimila handles lightweight analog signal acquisition and moving-average smoothing over USB Serial (`COM3`), while a laptop-hosted FastAPI backend runs real-time R-peak detection, heart-rate estimation, and XGBoost beat classification streamed to a Thermal Chart Paper web dashboard via WebSockets.
@@ -12,7 +11,7 @@ An edge-to-dashboard 3-lead ECG acquisition, preprocessing, arrhythmia classific
 2. Signal Preprocessing (src/step1_preprocess_mitbih.py): Applies a zero-phase 4th-order Butterworth bandpass filter (0.5–40 Hz), resamples to a common 250 Hz rate, z-score normalizes, segments 0.7s beats (0.25s pre-peak, 0.45s post-peak), and extracts beat-to-beat RR intervals.
 3. ML Benchmarking (src/step2_train_model.py & src/step2_train_interpatient.py): Trains and compares XGBoost (and Random Forest baseline) across AAMI beat classes (N, S, V, F, Q) using both intra-patient and standard de Chazal DS1 to DS2 inter-patient splits.
 4. Cross-Dataset Validation (src/step3_validate_datasets.py): Evaluates the inter-patient model on unseen recordings from healthy (nsrdb) and severe CHF (chfdb) PhysioNet cohorts.
-5.Real-Time Telemetry Dashboard (backend/ & frontend/): FastAPI WebSocket backend (MOCK replay mode or live COM3 Serial mode) feeding a responsive Thermal Chart Paper 3-lead UI with live BPM, predicted beat class, confidence percentage, classification log, and one-click .txt report export.
+5. Real-Time Telemetry Dashboard (backend/ & frontend/): FastAPI WebSocket backend (MOCK replay mode or live COM3 Serial mode) feeding a responsive Thermal Chart Paper 3-lead UI with live BPM, predicted beat class, confidence percentage, classification log, and one-click .txt report export.
 
 
 ---
@@ -39,7 +38,6 @@ smart-ecg-machine/
 ├── data/                              # Raw PhysioNet downloads (gitignored)
 ├── requirements.txt
 └── .gitignore
-
 ```
 
 ---
