@@ -130,7 +130,3 @@ USE_MOCK = False
 
 * **Author:** Avani Palimar (`16010125168`)
 * **Mentors:** Prof. Ameya K. Naik & Prof. Kiran V. Ajetrao (KJSCE / KJSSE-SVU)
-
-```
-
-```
