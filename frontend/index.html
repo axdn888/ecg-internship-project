@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart 3-Lead ECG Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sheet">
+    <!-- Top Clinical Strip -->
+    <header class="top-bar">
+      <div class="title-block">
+        <div class="eyebrow">KJSSE · PORTABLE ECG MONITOR</div>
+        <h1>3-Lead Telemetry Strip</h1>
+      </div>
+
+      <div class="controls">
+        <span id="connBadge" class="status-text status-offline">
+          <span class="dot"></span>OFFLINE
+        </span>
+        <button id="pauseBtn" class="btn">PAUSE</button>
+        <button id="reportBtn" class="btn btn-ink">EXPORT REPORT</button>
+      </div>
+    </header>
+
+    <!-- Vitals Bar (Flat Hairline Grid) -->
+    <section class="vitals-strip">
+      <div class="vital-cell">
+        <span class="label">HEART RATE</span>
+        <div class="value-lg"><span id="bpmValue">--</span><span class="unit">BPM</span></div>
+      </div>
+
+      <div class="vital-cell vital-wide">
+        <span class="label">RHYTHM / CLASS</span>
+        <div class="rhythm-row">
+          <span id="predLabel" class="code-box code-N">N</span>
+          <span id="predDesc" class="value-md">WAITING FOR SIGNAL</span>
+        </div>
+      </div>
+
+      <div class="vital-cell">
+        <span class="label">CONFIDENCE</span>
+        <div class="value-lg"><span id="confValue">--</span><span class="unit">%</span></div>
+      </div>
+
+      <div class="vital-cell">
+        <span class="label">SOURCE · RATE</span>
+        <div class="value-sm" id="modeValue">--</div>
+        <div class="sub-meta">250 Hz · 0.5–40 Hz</div>
+      </div>
+    </section>
+
+    <!-- Seamless Thermal Paper ECG Strip -->
+    <section class="ecg-paper">
+      <div class="lead-band">
+        <div class="lead-label">
+          <strong>LEAD I</strong>
+          <span>RA → LA</span>
+        </div>
+        <canvas id="canvasLead1"></canvas>
+      </div>
+
+      <div class="lead-band lead-band-primary">
+        <div class="lead-label">
+          <strong>LEAD II</strong>
+          <span>RA → LL · PRIMARY</span>
+        </div>
+        <canvas id="canvasLead2"></canvas>
+      </div>
+
+      <div class="lead-band">
+        <div class="lead-label">
+          <strong>LEAD III</strong>
+          <span>LA → LL</span>
+        </div>
+        <canvas id="canvasLead3"></canvas>
+      </div>
+
+      <div class="paper-footer">
+        <span>25 mm/s · 10 mm/mV · 1.0 mV CAL PULSE</span>
+        <span>RESEARCH / PROTOTYPE STRIP</span>
+      </div>
+    </section>
+
+    <!-- Minimalist Event Ledger -->
+    <section class="ledger-section">
+      <div class="ledger-header">
+        <h2>CLASSIFICATION LOG</h2>
+        <button id="clearLogBtn" class="btn-link">CLEAR LOG</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>TIMESTAMP</th>
+              <th>HR (BPM)</th>
+              <th>CLASS</th>
+              <th>INTERPRETATION</th>
+              <th>CONF.</th>
+            </tr>
+          </thead>
+          <tbody id="logBody">
+            <tr><td colspan="5" class="empty-row">No readings logged yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

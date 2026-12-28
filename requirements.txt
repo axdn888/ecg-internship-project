@@ -1,0 +1,11 @@
+wfdb
+scipy
+numpy
+matplotlib
+pandas
+scikit-learn
+xgboost
+pyserial
+fastapi
+uvicorn[standard]
+websockets

@@ -1,0 +1,36 @@
+{
+  "MIT-BIH_NSR_Database": {
+    "total_beats": 869,
+    "counts": {
+      "N": 827,
+      "S": 7,
+      "V": 0,
+      "F": 35,
+      "Q": 0
+    },
+    "percentages": {
+      "N": 95.17,
+      "S": 0.81,
+      "V": 0.0,
+      "F": 4.03,
+      "Q": 0.0
+    }
+  },
+  "BIDMC_CHF_Database": {
+    "total_beats": 853,
+    "counts": {
+      "N": 792,
+      "S": 16,
+      "V": 45,
+      "F": 0,
+      "Q": 0
+    },
+    "percentages": {
+      "N": 92.85,
+      "S": 1.88,
+      "V": 5.28,
+      "F": 0.0,
+      "Q": 0.0
+    }
+  }
+}

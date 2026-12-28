@@ -1,0 +1,328 @@
+:root {
+  --desk: #ece9e2;
+  --paper: #f9f7f2;
+  --ink: #16181d;
+  --ink-muted: #5b616b;
+  --rule: #c9c3b8;
+  --rule-light: #e0dbd2;
+  --grid-major: #eabdbd;
+  --grid-minor: #f4dede;
+  --alert: #b91c1c;
+  --warn: #b45309;
+  --ok: #166534;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--desk);
+  color: var(--ink);
+  padding: 20px;
+  line-height: 1.4;
+}
+
+.sheet {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+/* Header */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.top-bar h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-text {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  background: currentColor;
+}
+
+.status-online { color: var(--ok); }
+.status-offline { color: var(--alert); }
+
+.btn {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 7px 12px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #eae6dc;
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-ink:hover {
+  background: #2c303a;
+}
+
+.btn-link {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Vitals Strip */
+.vitals-strip {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr 1fr 1.1fr;
+  border-bottom: 1px solid var(--ink);
+}
+
+.vital-cell {
+  padding: 14px 20px;
+  border-right: 1px solid var(--rule);
+}
+
+.vital-cell:last-child {
+  border-right: none;
+}
+
+.label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.value-lg {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.unit {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+.rhythm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.value-md {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.value-sm {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding-top: 4px;
+}
+
+.sub-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.code-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--ink);
+}
+
+.code-N { background: transparent; color: var(--ink); }
+.code-S { background: var(--warn); color: #fff; border-color: var(--warn); }
+.code-V { background: var(--alert); color: #fff; border-color: var(--alert); }
+.code-F { background: #3730a3; color: #fff; border-color: #3730a3; }
+.code-Q { background: #e5e7eb; color: var(--ink); }
+
+/* ECG Thermal Paper Strip */
+.ecg-paper {
+  border-bottom: 1px solid var(--ink);
+}
+
+.lead-band {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.lead-band:last-of-type {
+  border-bottom: none;
+}
+
+.lead-label {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  background: rgba(249, 247, 242, 0.85);
+  padding: 2px 6px;
+  border: 1px solid var(--rule);
+}
+
+.lead-label strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lead-label span {
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+}
+
+.lead-band-primary .lead-label {
+  border-color: var(--ink);
+}
+
+canvas {
+  width: 100%;
+  height: 155px;
+  display: block;
+}
+
+.paper-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-top: 1px solid var(--rule);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+/* Ledger Table */
+.ledger-section {
+  padding: 16px 20px 20px;
+}
+
+.ledger-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.ledger-header h2 {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+th {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--ink);
+}
+
+.empty-row {
+  text-align: center;
+  color: var(--ink-muted);
+  padding: 16px;
+}
+
+@media (max-width: 760px) {
+  body { padding: 10px; }
+  .vitals-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vital-cell {
+    border-bottom: 1px solid var(--rule);
+  }
+}
